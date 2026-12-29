@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIS Ceklist — Peralatan & Chemical</title>
+  <style>
+    :root {
+      --bg: #eef5f0;
+      --surface: #ffffff;
+      --soft: #e3efe7;
+      --ink: #172b21;
+      --muted: #5a7265;
+      --line: #d4e4da;
+      --accent: #2f7d57;
+      --accent-soft: #dff1e7;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 88px;
+    }
+
+    .app {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title { font-size: 20px; font-weight: 700; margin: 0; }
+    .brand-sub { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 10px 2px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .module-card:hover {
+      border-color: var(--accent);
+      background: #f8fcf9;
+    }
+
+    .module-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .module-title { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+    .module-desc { font-size: 13px; color: var(--muted); margin: 0; }
+
+    .workspace {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .ws-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .badge-module {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--soft); color: var(--ink); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f9fcfa;
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1120px;
+      font-size: 12px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 4px;
+      text-align: center;
+    }
+
+    th {
+      background: var(--soft);
+      color: var(--ink);
+      padding: 8px 6px;
+      font-weight: 700;
+    }
+
+    .col-no { width: 44px; color: var(--muted); }
+    .col-name { min-width: 190px; text-align: left; }
+    .col-note { min-width: 150px; }
+
+    td input {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 12px;
+      text-align: center;
+      background: transparent;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .col-name input, .col-note input { text-align: left; }
+    td input:focus { border-color: var(--accent); background: var(--accent-soft); }
+    td input[readonly] { background: #f3f8f5; font-weight: 700; }
+
+    .mp-row td { background: #f6faf7; font-weight: 700; }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--soft);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .hidden { display: none; }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 12px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 8px 4px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    @media (max-width: 720px) {
+      .menu-grid, .meta-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      body { background: #fff; padding: 0; }
+      .topbar, .hero-card, .section-label, .menu-grid, .actions, .bottom-nav { display: none !important; }
+      .workspace { border: none; padding: 0; }
+      th, td { border: 1px solid #333; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div>
+        <h1 class="brand-title">Karya Insani Sejahtera</h1>
+        <p class="brand-sub">Input terpisah untuk mencegah salah isi data</p>
+      </div>
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span id="saveText">Siap dipakai</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div>
+        <div style="font-weight:700; font-size:15px;">Mode Aplikasi Terpisah</div>
+        <div style="font-size:13px; color:var(--muted);">Pilih Ceklist Peralatan atau Ceklist Chemical. Data tiap form disimpan terpisah.</div>
+      </div>
+      <button class="btn-soft" onclick="switchTab('home')">Kembali ke Beranda</button>
+    </div>
+
+    <div id="homeSection">
+      <div class="section-label">Akses cepat</div>
+      <div class="menu-grid">
+        <button class="module-card" id="cardPeralatan" onclick="openModule('peralatan')">
+          <div class="icon-box">EQ</div>
+          <div class="module-title">Ceklist Peralatan</div>
+          <div class="module-desc">Kebutuhan, eksistensi, dan kondisi (%) pekan 1 sampai 4.</div>
+        </button>
+        <button class="module-card" id="cardChemical" onclick="openModule('chemical')">
+          <div class="icon-box">CH</div>
+          <div class="module-title">Ceklist Chemical</div>
+          <div class="module-desc">Jumlah, terpakai, dan sisa otomatis pekan 1 sampai 4.</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="workspace hidden" id="workspace">
+      <div class="ws-head">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="badge-module" id="activeBadge">CEKLIST PERALATAN</span>
+          <span style="font-size:13px; color:var(--muted);" id="activeHint">20 baris input</span>
+        </div>
+        <div class="actions">
+          <button class="btn-soft" onclick="exportCSV()">Export CSV</button>
+          <button class="btn-primary" onclick="window.print()">Cetak / PDF</button>
+          <button class="btn-danger" onclick="resetActive()">Reset Form Ini</button>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="field">
+          <label for="metaPlotingan">Plotingan</label>
+          <input id="metaPlotingan" type="text" placeholder="Isi plotingan" />
+        </div>
+        <div class="field">
+          <label for="metaPeriode">Periode</label>
+          <input id="metaPeriode" type="text" placeholder="Contoh: Desember 2026" />
+        </div>
+        <div class="field">
+          <label for="metaArea">Area</label>
+          <input id="metaArea" type="text" placeholder="Isi area" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="note-box hidden" id="chemicalNote">
+        HAND OVER DALAM KEADAAN CHEMICAL LENGKAP, BERSIH, DAN RAPIH.<br />
+        SEGALA BENTUK KERUSAKAN DAN KEHILANGAN CHEMICAL WAJIB DILAPORKAN KE PENGAWAS.
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="navHome" onclick="switchTab('home')">Beranda</button>
+    <button class="nav-btn" id="navPeralatan" onclick="openModule('peralatan')">Peralatan</button>
+    <button class="nav-btn" id="navChemical" onclick="openModule('chemical')">Chemical</button>
+  </nav>
+
+  <script>
+    const ROWS = 20;
+    const COLS = 14;
+    const CONFIG = {
+      peralatan: {
+        key: 'kis_app_peralatan_v1',
+        badge: 'CEKLIST PERALATAN',
+        hint: 'Kebutuhan, Eksistensi, Kondisi (%)',
+        nameLabel: 'NAMA PERALATAN',
+        subCols: ['Kebutuhan', 'Eksistensi', 'Kondisi (%)'],
+        autoSisa: false,
+        showNote: false
+      },
+      chemical: {
+        key: 'kis_app_chemical_v1',
+        badge: 'CEKLIST CHEMICAL',
+        hint: 'Sisa otomatis = Jumlah - Terpakai',
+        nameLabel: 'NAMA CHEMICAL',
+        subCols: ['Jumlah', 'Terpakai', 'Sisa'],
+        autoSisa: true,
+        showNote: true
+      }
+    };
+
+    let currentModule = 'peralatan';
+
+    const state = {
+      peralatan: { meta: { plotingan: '', periode: '', area: '' }, cells: {}, mp: {} },
+      chemical: { meta: { plotingan: '', periode: '', area: '' }, cells: {}, mp: {} }
+    };
+
+    function loadAll() {
+      ['peralatan', 'chemical'].forEach(mod => {
+        const raw = localStorage.getItem(CONFIG[mod].key);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            state[mod] = {
+              meta: { plotingan: '', periode: '', area: '', ...(parsed.meta || {}) },
+              cells: parsed.cells || {},
+              mp: parsed.mp || {}
+            };
+          } catch (_) {}
+        }
+      });
+    }
+
+    function saveModule(mod) {
+      localStorage.setItem(CONFIG[mod].key, JSON.stringify(state[mod]));
+      const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('saveText').textContent = `Tersimpan (${CONFIG[mod].badge}) ${now}`;
+    }
+
+    function switchTab(tab) {
+      const home = document.getElementById('homeSection');
+      const ws = document.getElementById('workspace');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      if (tab === 'home') {
+        home.classList.remove('hidden');
+        ws.classList.add('hidden');
+        document.getElementById('navHome').classList.add('active');
+      } else {
+        openModule(tab);
+      }
+    }
+
+    function openModule(mod) {
+      currentModule = mod;
+      const cfg = CONFIG[mod];
+
+      document.getElementById('homeSection').classList.add('hidden');
+      document.getElementById('workspace').classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(mod === 'peralatan' ? 'navPeralatan' : 'navChemical').classList.add('active');
+
+      document.getElementById('cardPeralatan').classList.toggle('active', mod === 'peralatan');
+      document.getElementById('cardChemical').classList.toggle('active', mod === 'chemical');
+
+      document.getElementById('activeBadge').textContent = cfg.badge;
+      document.getElementById('activeHint').textContent = cfg.hint;
+      document.getElementById('chemicalNote').classList.toggle('hidden', !cfg.showNote);
+
+      renderHead(cfg);
+      renderBody(mod, cfg);
+      bindMeta(mod);
+    }
+
+    function renderHead(cfg) {
+      const weeks = [1, 2, 3, 4].map(w => `<th colspan="3">PEKAN ${w}</th>`).join('');
+      const subs = [1, 2, 3, 4].map(() =>
+        cfg.subCols.map(c => `<th>${c}</th>`).join('')
+      ).join('');
+
+      document.getElementById('tableHead').innerHTML = `
+        <tr>
+          <th rowspan="2" class="col-no">NO.</th>
+          <th rowspan="2" class="col-name">${cfg.nameLabel}</th>
+          ${weeks}
+          <th rowspan="2" class="col-note">KETERANGAN</th>
+        </tr>
+        <tr>${subs}</tr>
+      `;
+    }
+
+    function renderBody(mod, cfg) {
+      const modState = state[mod];
+      let html = '';
+
+      for (let r = 1; r <= ROWS; r++) {
+        const nameVal = esc(modState.cells[`${r}_0`] || '');
+        const noteVal = esc(modState.cells[`${r}_13`] || '');
+        html += `<tr><td class="col-no">${r}</td>`;
+        html += `<td class="col-name"><input data-r="${r}" data-c="0" value="${nameVal}" type="text" /></td>`;
+
+        for (let w = 0; w < 4; w++) {
+          const base = 1 + w * 3;
+          const v0 = esc(modState.cells[`${r}_${base}`] || '');
+          const v1 = esc(modState.cells[`${r}_${base + 1}`] || '');
+          const v2 = esc(modState.cells[`${r}_${base + 2}`] || '');
+
+          if (cfg.autoSisa) {
+            html += `<td><input data-r="${r}" data-c="${base}" data-w="${w}" class="jml" value="${v0}" type="number" step="any" min="0" /></td>`;
+            html += `<td><input data-r="${r}" data-c="${base + 1}" data-w="${w}" class="pakai" value="${v1}" type="number" step="any" min="0" /></td>`;
+            html += `<td><input data-r="${r}" data-c="${base + 2}" data-w="${w}" class="sisa" value="${v2}" type="number" readonly /></td>`;
+          } else {
+            html += `<td><input data-r="${r}" data-c="${base}" value="${v0}" type="number" min="0" /></td>`;
+            html += `<td><input data-r="${r}" data-c="${base + 1}" value="${v1}" type="number" min="0" /></td>`;
+            html += `<td><input data-r="${r}" data-c="${base + 2}" value="${v2}" type="number" min="0" max="100" placeholder="%" /></td>`;
+          }
+        }
+
+        html += `<td class="col-note"><input data-r="${r}" data-c="13" value="${noteVal}" type="text" /></td></tr>`;
+      }
+
+      html += `<tr class="mp-row"><td colspan="2" style="text-align:left; padding:8px;">NAMA DAN PARAF MAN POWER</td>`;
+      for (let w = 1; w <= 4; w++) {
+        const mpVal = esc(modState.mp[w] || '');
+        html += `<td colspan="3"><input data-mp="${w}" value="${mpVal}" type="text" placeholder="Pekan ${w}" /></td>`;
+      }
+      html += `<td><input data-mp="note" value="${esc(modState.mp.note || '')}" type="text" placeholder="Catatan" /></td></tr>`;
+
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = html;
+
+      tbody.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const modStateNow = state[currentModule];
+          if (inp.dataset.r) {
+            const key = `${inp.dataset.r}_${inp.dataset.c}`;
+            modStateNow.cells[key] = inp.value;
+
+            if (CONFIG[currentModule].autoSisa && (inp.classList.contains('jml') || inp.classList.contains('pakai'))) {
+              const r = inp.dataset.r;
+              const w = parseInt(inp.dataset.w, 10);
+              const base = 1 + w * 3;
+              const jmlEl = tbody.querySelector(`[data-r="${r}"][data-c="${base}"]`);
+              const pakaiEl = tbody.querySelector(`[data-r="${r}"][data-c="${base + 1}"]`);
+              const sisaEl = tbody.querySelector(`[data-r="${r}"][data-c="${base + 2}"]`);
+
+              if (jmlEl.value === '' && pakaiEl.value === '') {
+                sisaEl.value = '';
+                delete modStateNow.cells[`${r}_${base + 2}`];
+              } else {
+                const sisa = Math.round(((parseFloat(jmlEl.value) || 0) - (parseFloat(pakaiEl.value) || 0)) * 100) / 100;
+                sisaEl.value = sisa;
+                modStateNow.cells[`${r}_${base + 2}`] = String(sisa);
+              }
+            }
+          } else if (inp.dataset.mp) {
+            modStateNow.mp[inp.dataset.mp] = inp.value;
+          }
+          saveModule(currentModule);
+        });
+      });
+    }
+
+    function bindMeta(mod) {
+      const m = state[mod].meta;
+      const p = document.getElementById('metaPlotingan');
+      const pe = document.getElementById('metaPeriode');
+      const a = document.getElementById('metaArea');
+
+      p.value = m.plotingan || '';
+      pe.value = m.periode || '';
+      a.value = m.area || '';
+
+      p.oninput = () => { state[mod].meta.plotingan = p.value; saveModule(mod); };
+      pe.oninput = () => { state[mod].meta.periode = pe.value; saveModule(mod); };
+      a.oninput = () => { state[mod].meta.area = a.value; saveModule(mod); };
+    }
+
+    function resetActive() {
+      if (!confirm(`Hapus semua data pada ${CONFIG[currentModule].badge}?`)) return;
+      state[currentModule] = { meta: { plotingan: '', periode: '', area: '' }, cells: {}, mp: {} };
+      localStorage.removeItem(CONFIG[currentModule].key);
+      openModule(currentModule);
+      document.getElementById('saveText').textContent = 'Form direset';
+    }
+
+    function exportCSV() {
+      const mod = currentModule;
+      const cfg = CONFIG[mod];
+      const m = state[mod].meta;
+      const headers = ['NO', cfg.nameLabel];
+      for (let w = 1; w <= 4; w++) {
+        cfg.subCols.forEach(s => headers.push(`P${w} ${s}`));
+      }
+      headers.push('KETERANGAN');
+
+      const lines = [
+        `"${cfg.badge}"`,
+        `"PLOTINGAN","${csvEsc(m.plotingan)}"`,
+        `"PERIODE","${csvEsc(m.periode)}"`,
+        `"AREA","${csvEsc(m.area)}"`,
+        '',
+        headers.map(h => `"${h}"`).join(',')
+      ];
+
+      for (let r = 1; r <= ROWS; r++) {
+        const row = [r];
+        for (let c = 0; c < COLS; c++) {
+          row.push(`"${csvEsc(state[mod].cells[`${r}_${c}`] || '')}"`);
+        }
+        lines.push(row.join(','));
+      }
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${mod}-${(m.periode || 'data').replace(/\s+/g, '-')}.csv`;
+      link.click();
+    }
+
+    function esc(v) {
+      return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function csvEsc(v) {
+      return String(v).replace(/"/g, '""');
+    }
+
+    loadAll();
+  </script>
+</body>
+</html>
